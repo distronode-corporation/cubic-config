@@ -5,6 +5,12 @@ version: 1
 reviews:
   enabled: true
   sensitivity: high
+  # Pinned at cubic's defaults so a vendor default change cannot move them:
+  # new commits on an open PR get an incremental review, drafts wait, and a
+  # thread cubic sees addressed is resolved by cubic.
+  incremental_commits: true
+  check_drafts: false
+  resolve_threads_when_addressed: true
   external_contributors_require_manual_review: true
   ultrareview: disabled
   # Learn review patterns from the code owner.
@@ -27,9 +33,16 @@ reviews:
       file_paths:
         - CONTRIBUTING.md
   ignore:
+    # Stretch the free public pool. Integration, seed and release diffs re-read
+    # code already reviewed on its own PR: 54 PRs over 3,000 lines held 66% of
+    # the changed lines from 11-07 to 12-07. A member can still run
+    # `@cubic-dev-ai review` on one.
+    max_changed_lines: 3000
+    pr_titles:
+      - "*integration of*"
+      - "Release *"
     files:
       # Generated or vendored files. Each has a required CI check that it matches its source.
-      - "plugins/claude-code/dist/"
       - "**/generated/**"
       - "**/Generated/**"
       - "**/*.g.cs"
