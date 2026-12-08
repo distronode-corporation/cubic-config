@@ -36,7 +36,8 @@ reviews:
     # Stretch the free public pool. Integration, seed and release diffs re-read
     # code already reviewed on its own PR: 54 PRs over 3,000 lines held 66% of
     # the changed lines from 11-07 to 12-07. A member can still run
-    # `@cubic-dev-ai review` on one.
+    # `@cubic-dev-ai review` on one, up to cubic's 50,000-line ceiling (no
+    # trigger passes it). File ignores below apply to manual reviews too.
     max_changed_lines: 3000
     pr_titles:
       - "*integration of*"

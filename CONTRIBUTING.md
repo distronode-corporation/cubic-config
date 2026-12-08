@@ -13,10 +13,11 @@ suite, so a change here is a change to how every one of those repositories is re
   vendored files with their own check against their source, and for lockfiles. Never ignore
   source code to quiet a reviewer.
 - **Quota skips are the one exception, and they are about cost, not noise.** cubic reviews these
-  public repositories from a free pool that runs out. Test files, pull requests over
-  `max_changed_lines` and the integration or release titles in `pr_titles` skip the AUTOMATIC
-  review to keep that pool for ordinary pull requests; they are still reviewed by CodeRabbit and
-  CI, and a member can run `@cubic-dev-ai review` on any of them. Keep each such skip commented
+  public repositories from a free pool that runs out. Pull requests over `max_changed_lines`
+  and the integration or release titles in `pr_titles` skip only the AUTOMATIC review: a member
+  can still run `@cubic-dev-ai review` on one, up to cubic's 50,000-changed-line ceiling (split
+  anything larger). Ignored files, test files included, stay out of every cubic review, manual
+  ones too. All of them are still reviewed by CodeRabbit and CI. Keep each such skip commented
   with its reason, and do not widen them to quiet a finding.
 - **Say why in the file.** When you add or change an ignore pattern or a setting whose reason
   is not plain from its name, put a comment next to it saying what it covers and why. A pull
