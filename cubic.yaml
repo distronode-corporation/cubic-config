@@ -13,8 +13,6 @@ reviews:
   resolve_threads_when_addressed: true
   external_contributors_require_manual_review: true
   ultrareview: disabled
-  # Learn review patterns from the code owner.
-  senior_reviewers: [seandean]
   # Applies to every repository, in PR reviews and in local `cubic review` runs.
   custom_instructions: |
     These are Distronode's open-source repositories. Every one is public.
@@ -28,10 +26,32 @@ reviews:
     Report real defects with a concrete failure scenario. Skip style preferences the repository's linters already enforce.
   custom_rules:
     # Every repository has a CONTRIBUTING.md with its own build, test and coverage rules.
+    # A path must exist in each repository its rule runs on, so district-scheduler, which
+    # keeps the file under .github/, has a rule of its own.
     - name: Repository contributing rules
       description: Enforce this repository's CONTRIBUTING.md (build, test, coverage and release rules). Flag changes that break a rule it states.
       file_paths:
         - CONTRIBUTING.md
+      exclude_repositories:
+        - district-scheduler
+    - name: Repository contributing rules (.github folder)
+      description: Enforce this repository's .github/CONTRIBUTING.md (build, test, coverage and release rules). Flag changes that break a rule it states.
+      file_paths:
+        - .github/CONTRIBUTING.md
+      only_repositories:
+        - district-scheduler
+    # REVIEW.md says what counts as an important defect in that repository and what to leave
+    # out. cubic does not read it by itself. The repositories listed here have none.
+    - name: Repository review instructions
+      description: Apply this repository's REVIEW.md. It says which failures are important here, what evidence a finding needs, and what not to report.
+      file_paths:
+        - REVIEW.md
+      exclude_repositories:
+        - .github
+        - coderabbit
+        - cubic-config
+        - homebrew-tap
+        - updates
   ignore:
     # Stretch the free public pool. Integration, seed and release diffs re-read
     # code already reviewed on its own PR: 54 PRs over 3,000 lines held 66% of
