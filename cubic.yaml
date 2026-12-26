@@ -3,12 +3,15 @@
 # these fields for that repo, so repos do not carry their own.
 version: 1
 reviews:
-  enabled: true
+  # Off: the review router (distronode-corporation/.github, .github/review-router/)
+  # asks one bot at a time, so no pull request uses two bots' limits. A comment
+  # `@cubic-dev-ai review this PR` works as before.
+  enabled: false
   sensitivity: high
-  # Pinned at cubic's defaults so a vendor default change cannot move them:
-  # new commits on an open PR get an incremental review, drafts wait, and a
-  # thread cubic sees addressed is resolved by cubic.
-  incremental_commits: true
+  # Pinned so a vendor default change cannot move them: new commits on an open
+  # PR wait for the router's request, drafts wait, and a thread cubic sees
+  # addressed is resolved by cubic.
+  incremental_commits: false
   check_drafts: false
   resolve_threads_when_addressed: true
   external_contributors_require_manual_review: true
